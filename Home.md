@@ -7,8 +7,21 @@ The one of the best example to show necessary and simplicity of this library is 
 PATCH /portfolios/34   |               |              HTTP 200  └───────────────────┘
 ---------------------> |  API-Gateway  |
              HTTP 204  |               | PATCH /portfolios/34   ┌────────────────────────┐           
-                       |               | ---------------------> | portfolio microservice |
+                       |               | <--------------------> | portfolio microservice |
                        └───────────────┘              HTTP 204  └────────────────────────┘
+```
+
+
+We don't want to up and run both auth and portfolio microservices, but we can use py_fake_servers instead.
+
+```
+                       ┌───────────────┐ POST /auth             ┌─────────────────────┐
+                       |               | <--------------------> | FakeServer instance |
+PATCH /portfolios/34   |               |              HTTP 200  └─────────────────────┘
+---------------------> |  API-Gateway  |
+             HTTP 204  |               | PATCH /portfolios/34   ┌─────────────────────┐           
+                       |               | <--------------------> | FakeServer instance |
+                       └───────────────┘              HTTP 204  └─────────────────────┘
 ```
 
 ### Documentation
